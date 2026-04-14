@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>English Test Online - Grade 6</title>
+<style>
+body { font-family: Arial; margin: 20px; background:#f5f5f5;}
+h1 { text-align:center; }
+.question { margin: 15px 0; padding:10px; background:white; border-radius:10px;}
+button { padding:10px 20px; font-size:16px; }
+.result { font-size:20px; margin-top:20px; }
+</style>
+</head>
+
+<body>
+
+<h1>ENGLISH TEST ONLINE - GRADE 6</h1>
+
+<form id="quizForm">
+
+<!-- SECTION 3 SAMPLE -->
+<div class="question">
+<p>1. London is famous for ______ red buses.</p>
+<input type="radio" name="q1" value="A"> A. it's<br>
+<input type="radio" name="q1" value="B"> B. its<br>
+<input type="radio" name="q1" value="C"> C. it<br>
+<input type="radio" name="q1" value="D"> D. their<br>
+</div>
+
+<div class="question">
+<p>2. We always need more players. Why don’t you come ______?</p>
+<input type="radio" name="q2" value="A"> A. on<br>
+<input type="radio" name="q2" value="B"> B. along<br>
+<input type="radio" name="q2" value="C"> C. with<br>
+<input type="radio" name="q2" value="D"> D. after<br>
+</div>
+
+<div class="question">
+<p>3. Airmail is ______ than surface mail.</p>
+<input type="radio" name="q3" value="A"> A. much expensive<br>
+<input type="radio" name="q3" value="B"> B. very more expensive<br>
+<input type="radio" name="q3" value="C"> C. much more expensive<br>
+<input type="radio" name="q3" value="D"> D. more much expensive<br>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+<script>
+function submitQuiz() {
+    let answers = {
+        q1: "B",
+        q2: "B",
+        q3: "C"
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let q in answers) {
+        let selected = document.querySelector(`input[name=${q}]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your score: " + score + "/" + total;
+}
+</script>
+
+</body>
+</html>
